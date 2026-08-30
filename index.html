@@ -1,0 +1,56 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Welcome Sweetheart. — Masterlist Zine</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="page1.css" />
+</head>
+<body>
+<main class="stage">
+
+  <div class="topbar">
+    <span class="back-btn invisible" aria-hidden="true">back</span>
+    <span class="page-tag">01 / masterlist</span>
+  </div>
+
+  <h1 class="title-hero">Good Day<br/>Poets.</h1>
+  <p class="subtext">A little envelope waiting on your desk, don't leave it unopened too long.</p>
+
+  <button class="profile-card card card--yellow card--clickable" id="profileCard" aria-label="Open your letter">
+    <span class="tape"></span>
+
+    <div class="doc-badge">NO. 300826</div>
+
+    <div class="photo-frame">
+      <img class="photo-placeholder" src="assets-placeholder-profile.svg
+      " alt="Profile photo placeholder — replace with your own" />
+      <span class="photo-caption">Curious enough?</span>
+    </div>
+
+    <h2 class="card-title">Talk in Poets.</h2>
+
+    <div class="field-row">
+      <span class="field-label">Date</span>
+      <span class="field-value">30th of August</span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">To</span>
+      <span class="field-value">Whoever Finds This</span>
+    </div>
+  </button>
+
+  <p class="footer-note">How about stalking us?</p>
+
+</main>
+
+<script src="nav.js"></script>
+<script>
+  document.getElementById('profileCard').addEventListener('click', function () {
+    goToPage('page2.html', this);
+  });
+</script>
+</body>
+</html>

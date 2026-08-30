@@ -1,0 +1,202 @@
+
+/* ===========================================================
+   ZINE — shared design tokens & base styles
+   =========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&display=swap');
+
+:root {
+  /* ---- Color Variables (edit here to re-theme everything) ---- */
+  --color-bg: #e9d9ce;
+  --color-bg-deep: #ddc4b6;
+  --color-dusty-rose: #c98a83;
+  --color-dusty-rose-dark: #a9645e;
+  --color-terracotta: #b5623f;
+  --color-terracotta-dark: #8f4a2e;
+  --color-card-yellow: #f3e3ab;
+  --color-card-yellow-deep: #e8d287;
+  --color-card-white: #fbf6ec;
+  --color-card-white-line: #d8c9b0;
+  --color-ink: #5a3d34;
+  --color-ink-soft: #7a5a4c;
+  --color-ink-faint: #9c8172;
+  --color-stamp: #a9645e;
+  --color-thread: #c98a83;
+
+  --shadow-card: 0 10px 24px -8px rgba(90, 61, 52, 0.35), 0 2px 6px rgba(90, 61, 52, 0.12);
+  --shadow-card-hover: 0 16px 32px -8px rgba(90, 61, 52, 0.4), 0 4px 10px rgba(90, 61, 52, 0.16);
+
+  --font-display: 'Playfair Display', 'Times New Roman', serif;
+  --font-script: 'Caveat', cursive;
+  --font-body: 'Cormorant Garamond', 'Georgia', serif;
+
+  --page-width: 400px;
+  }
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper grain / vignette backdrop */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.25), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(90,61,52,0.18), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(90,61,52,0.025) 0px, rgba(90,61,52,0.025) 1px, transparent 1px, transparent 3px);
+  background-color: var(--color-bg);
+  background-blend-mode: multiply;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--page-width);
+    padding: 28px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: page-in 480ms cubic-bezier(.22,.68,.36,1) both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Top bar / back button ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.back-btn {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  color: var(--color-terracotta-dark);
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 4px;
+  text-decoration: none;
+  transition: transform 180ms ease, color 180ms ease;
+}
+.back-btn:hover { transform: translateX(-3px); color: var(--color-terracotta); }
+.back-btn:active { transform: translateX(-1px) scale(.97); }
+.back-btn svg { width: 16px; height: 16px; }
+.back-btn.invisible { visibility: hidden; }
+
+.page-tag {
+  font-family: var(--font-script);
+  font-size: 1.05rem;
+  color: var(--color-ink-faint);
+  letter-spacing: .02em;
+}
+
+/* ---- Headings ---- */
+.title-hero {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.35rem;
+  line-height: 1.08;
+  color: var(--color-terracotta-dark);
+  margin: 4px 0 6px;
+}
+
+.subtext {
+  font-family: var(--font-script);
+  font-size: 1.15rem;
+  color: var(--color-ink-soft);
+  margin: 0 0 22px;
+}
+
+/* ---- Generic card ---- */
+.card {
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: transform 220ms cubic-bezier(.22,.68,.36,1), box-shadow 220ms ease;
+}
+
+.card--yellow {
+  background: linear-gradient(160deg, var(--color-card-yellow), var(--color-card-yellow-deep));
+  border: 1px solid rgba(90,61,52,0.15);
+}
+
+.card--white {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--color-card-white-line) 28px),
+    var(--color-card-white);
+      border: 1px solid rgba(90,61,52,0.1);
+}
+
+.card--clickable {
+  cursor: pointer;
+}
+.card--clickable:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: var(--shadow-card-hover);
+}
+.card--clickable:active {
+  transform: translateY(-1px) scale(.99);
+}
+
+/* Tape / pin decoration */
+.tape {
+  position: absolute;
+  width: 64px;
+  height: 26px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(90,61,52,0.15);
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  box-shadow: 0 2px 4px rgba(90,61,52,0.15);
+}
+
+/* ---- Footer stamp mark ---- */
+.footer-note {
+  margin-top: auto;
+  padding-top: 28px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1rem;
+  color: var(--color-ink-faint);
+}
+
+/* Utility */
+.stack { display: flex; flex-direction: column; }
+.hidden-label {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--color-ink-faint);
+}

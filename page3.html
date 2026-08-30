@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Meet the Archivist — Masterlist Zine</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="page3.css" />
+</head>
+<body>
+<main class="stage">
+
+  <div class="topbar">
+    <button class="back-btn" data-href="page2.html" aria-label="Back to page 2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      back
+    </button>
+    <span class="page-tag">03 / masterlist</span>
+  </div>
+
+  <h1 class="title-hero">Meet the<br/>Archivist</h1>
+  <p class="subtext">the three who keep this drawer of letters in order</p>
+
+  <div class="archivist-list">
+    <article class="archivist-row archivist-row--left">
+      <img class="archivist-photo" src="assets-placeholder-archivist-1.svg" alt="Archivist photo placeholder — Marisol Aduna" />
+      <div class="archivist-info">
+        <h2 class="archivist-name">Marisol Aduna</h2>
+        <p class="archivist-desc">Keeps every unsent letter in a drawer labelled "later." Smells like old paper and dried chamomile.</p>
+      </div>
+    </article>
+
+    <article class="archivist-row archivist-row--right">
+      <div class="archivist-info">
+        <h2 class="archivist-name">Théo Verlinde</h2>
+        <p class="archivist-desc">Catalogues handwriting like fingerprints. Will know it's you before you sign your name.</p>
+      </div>
+      <img class="archivist-photo" src="assets-placeholder-archivist-2.svg" alt="Archivist photo placeholder — Théo Verlinde" />
+    </article>
+    <article class="archivist-row archivist-row--left">
+      <img class="archivist-photo" src="assets-placeholder-archivist-3.svg" alt="Archivist photo placeholder — Odalys Ferreira" />
+      <div class="archivist-info">
+        <h2 class="archivist-name">Odalys Ferreira</h2>
+        <p class="archivist-desc">The one who actually reads the footnotes. Ask her about the missing envelope from June.</p>
+      </div>
+    </article>
+  </div>
+
+  <section class="card card--yellow rules-card-2col" id="nextCard" tabindex="0" role="button" aria-label="Continue the masterlist">
+    <span class="tape"></span>
+    <h2 class="card-title">Before (You) Write!</h2>
+    <div class="rules-grid">
+      <ol class="rules-col" start="1">
+        <li>Jangan buru-buru.</li>
+        <li>Baca ulang draftmu.</li>
+        <li>Simpan nada suaramu sendiri.</li>
+      </ol>
+      <ol class="rules-col" start="4">
+        <li>Hormati arsip orang lain.</li>
+        <li>Jangan takut mencoret.</li>
+        <li>Ketuk di sini untuk lanjut →</li>
+      </ol>
+    </div>
+  </section>
+
+  <p class="footer-note">tamat dulu — atau baru mulai?</p>
+
+</main>
+
+<script src="nav.js"></script>
+<script>
+  var nextCard = document.getElementById('nextCard');
+  nextCard.addEventListener('click', function () { goToPage('index.html', nextCard); });
+  nextCard.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') goToPage('index.html', nextCard);
+  });
+</script>
+</body>
+</html>

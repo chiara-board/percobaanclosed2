@@ -1,0 +1,73 @@
+.letter-card {
+  padding: 26px 22px 22px;
+  margin-bottom: 20px;
+}
+
+.letter-title {
+  font-size: 1.9rem;
+  margin-top: 14px;
+}
+
+.letter-body {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  font-style: italic;
+  color: var(--color-ink-soft);
+  margin: 6px 0 14px;
+}
+
+.letter-signoff {
+  font-family: var(--font-script);
+  font-size: 1.15rem;
+  color: var(--color-terracotta-dark);
+  text-align: right;
+  margin: 0;
+}
+
+.rules-card {
+  padding: 32px 22px 24px;
+}
+
+.rules-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+}
+
+.rules-list li::marker {
+    color: var(--color-terracotta-dark);
+  font-family: var(--font-display);
+}
+
+.rule-clickable {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 8px 10px 8px 4px;
+  margin-left: -8px;
+  transition: background 200ms ease, transform 200ms ease;
+  position: relative;
+}
+
+.rule-clickable:hover {
+  background: rgba(255,255,255,0.4);
+  transform: translateX(3px);
+}
+.rule-clickable:active { transform: translateX(1px) scale(.985); }
+
+.rule-hint {
+  display: block;
+  font-family: var(--font-script);
+  font-size: .95rem;
+  color: var(--color-terracotta-dark);
+  margin-top: 2px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.rule-clickable:hover .rule-hint,
+.rule-clickable:focus-visible .rule-hint { opacity: 1; }

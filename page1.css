@@ -1,0 +1,101 @@
+
+.profile-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 22px 26px;
+  margin-top: 6px;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+.doc-badge {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--color-terracotta-dark);
+  border: 1px solid var(--color-terracotta-dark);
+  border-radius: 20px;
+  padding: 3px 10px;
+  opacity: .8;
+}
+
+.photo-frame {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  border: 4px solid var(--color-card-white);
+  outline: 1px solid rgba(90,61,52,0.25);
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 14px rgba(90,61,52,0.25);
+   transition: transform 260ms cubic-bezier(.22,.68,.36,1), box-shadow 260ms ease;
+}
+
+.profile-card:hover .photo-frame {
+  transform: scale(1.045) rotate(-1.5deg);
+  box-shadow: 0 10px 22px rgba(90,61,52,0.32);
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-script);
+  font-size: .95rem;
+  color: var(--color-ink);
+  background: rgba(251,246,236,0.85);
+  padding: 1px 10px;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.profile-card:hover .photo-caption { opacity: 1; }
+
+.card-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--color-ink);
+  margin: 0 0 16px;
+}
+
+.field-row {
+   width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 4px;
+  border-bottom: 1px dashed rgba(90,61,52,0.3);
+  font-family: var(--font-body);
+  font-style: italic;
+}
+
+.field-row:last-child { border-bottom: none; }
+
+.field-label {
+  font-family: var(--font-script);
+  font-size: 1.05rem;
+  color: var(--color-terracotta-dark);
+}
+
+.field-value {
+  font-size: 1.05rem;
+  color: var(--color-ink-soft);
+}

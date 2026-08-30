@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>A Letter You Wrote</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="page2.css" />
+</head>
+<body>
+<main class="stage">
+
+  <div class="topbar">
+    <button class="back-btn" data-href="index.html" aria-label="Back to page 1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      back
+    </button>
+    <span class="page-tag">02 / 3008</span>
+  </div>
+
+  <section class="card card--white letter-card">
+    <span class="hidden-label">How about we read</span>
+    <h1 class="title-hero letter-title">A Letter<br/>You Wrote</h1>
+    <p class="letter-body">
+      Dear you, sitting there with ink on your fingers and a half-finished cup of tea —
+      this masterlist found its way to your desk because someone thought you had
+      a story worth telling. Before you dip the pen again, take a breath. The
+      envelope isn't sealed yet. There's still time to read the fine print, to
+      trace every rule with your thumb, and to decide whether this world is one
+      you'd like to write yourself into.
+    </p>
+    <p class="letter-signoff">— with dust on the shelves &amp; ink on the desk</p>
+  </section>
+
+  <section class="card card--yellow rules-card">
+    <span class="tape"></span>
+    <h2 class="card-title">Before You Seal the Envelope</h2>
+    <ol class="rules-list">
+      <li>Tulis dengan jujur — tinta tidak bisa dihapus, hanya ditimpa.</li>
+      <li>Baca dua kali sebelum mengetuk pintu arsip.</li>
+      <li>Jangan pinjam nama orang lain tanpa izin.</li>
+      <li id="ruleClickable" class="rule-clickable" tabindex="0" role="button" aria-label="Open the archivist's note">
+        Temui penjaga arsip sebelum kau melangkah lebih jauh
+        <span class="rule-hint">→ ketuk untuk lanjut</span>
+      </li>
+      <li>Simpan salinan untuk dirimu sendiri.</li>
+    </ol>
+  </section>
+
+  <p class="footer-note">satu ketukan lagi, dan pintu arsip terbuka</p>
+
+</main>
+
+<script src="nav.js"></script>
+<script>
+  var el = document.getElementById('ruleClickable');
+  el.addEventListener('click', function () { goToPage('page3.html', el); });
+  el.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') goToPage('page3.html', el);
+  });
+</script>
+</body>
+</html>
